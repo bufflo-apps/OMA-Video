@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" data-theme="caramel">
+<head>
+<meta charset="utf-8">
+<title>OMA-Video</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="progress.css">
+</head>
+<body>
+<!-- App name lives in the title bar only. Menus: File / Edit / Tools / Help. -->
+<header id="menubar">
+  <nav id="menus">
+    <div class="menu" data-menu="file">
+      <button class="menuBtn" data-i18n="mFile">File</button>
+      <div class="menuPop" hidden>
+        <button data-action="openFiles" data-i18n="openFiles">Open files…</button>
+        <button data-action="openFolder" data-i18n="openFolder">Open folder…</button>
+        <button data-action="addSubtitle" data-i18n="addSubtitle">Add subtitle file…</button>
+        <button data-action="subtitleOff" data-i18n="subtitleOff">Subtitles off</button>
+        <hr>
+        <button data-action="quit" data-i18n="quit">Quit</button>
+      </div>
+    </div>
+    <div class="menu" data-menu="edit">
+      <button class="menuBtn" data-i18n="mEdit">Edit</button>
+      <div class="menuPop" hidden>
+        <button data-action="removeSelected" data-i18n="removeSelected">Remove selected from play list</button>
+        <button data-action="clearPlaylist" data-i18n="clearPlaylist">Clear play list…</button>
+        <button data-action="clearRecent" data-i18n="clearRecent">Clear recent files…</button>
+      </div>
+    </div>
+    <div class="menu" data-menu="tools">
+      <button class="menuBtn" data-i18n="mTools">Tools</button>
+      <div class="menuPop" hidden>
+        <button data-action="fullscreen" data-i18n="fullscreen">Fullscreen (mpv window)</button>
+        <button data-action="cycleRepeat" id="menuRepeat">Repeat: Off</button>
+        <button data-action="toggleShuffle" id="menuShuffle">Shuffle: Off</button>
+        <button data-action="toggleResume" id="menuResume">Resume position: On</button>
+      </div>
+    </div>
+    <div class="menu" data-menu="help">
+      <button class="menuBtn" data-i18n="mHelp">Help</button>
+      <div class="menuPop" hidden>
+        <button data-action="about" data-i18n="about">About / keys</button>
+        <button data-action="mpvHelp" data-i18n="mpvHelp">mpv install guidance</button>
+      </div>
+    </div>
+  </nav>
+  <span class="spacer"></span>
+  <select id="themeSel"></select>
+  <select id="langSel">
+    <option value="en">English</option>
+    <option value="ko">한국어</option>
+  </select>
+  <span id="demoBadge" hidden>DEMO</span>
+</header>
+
+<div id="toolbar">
+  <button id="openFilesBtn" data-i18n="openFilesBtn">📂 Open files</button>
+  <button id="openFolderBtn" data-i18n="openFolderBtn">🗂 Open folder</button>
+  <button id="subtitleBtn" data-i18n="subtitleBtn">💬 Subtitle</button>
+  <span class="sep"></span>
+  <input id="search" type="search" spellcheck="false" placeholder="Search play list…">
+  <span class="spacer"></span>
+  <label class="chk" id="resumeWrap"><input type="checkbox" id="resumeChk"><span data-i18n="resume">Resume</span></label>
+  <button id="fullscreenBtn" data-i18n="fullscreenBtn">⛶ Fullscreen</button>
+</div>
+
+<div id="noMpv" hidden></div>
+
+<main id="columns">
+  <!-- 재생목록 = the videos in play order -->
+  <section id="leftCol">
+    <div class="colHead">
+      <span><span data-i18n="playList">Play List</span> <span id="listCount" class="muted"></span></span>
+      <span class="headBtns">
+        <button id="removeBtn" data-i18n="remove">Remove</button>
+        <button id="clearBtn" data-i18n="clear">Clear…</button>
+      </span>
+    </div>
+    <div id="listWrap">
+      <ol id="playList"></ol>
+      <div id="emptyMsg" class="empty" hidden></div>
+    </div>
+    <div id="leftHint" class="hint"></div>
+  </section>
+
+  <section id="rightCol">
+    <div class="colHead"><span data-i18n="nowPlaying">Now Playing</span><span id="engineBadge" class="badge">mpv</span></div>
+    <div id="nowBox">
+      <div id="nowTitle">—</div>
+      <div id="nowPath" class="muted"></div>
+      <div id="nowSub" class="muted"></div>
+      <div id="nowError" hidden></div>
+    </div>
+    <div class="colHead recentHead">
+      <span data-i18n="recent">Recent Files</span>
+      <button id="clearRecentBtn" data-i18n="clear">Clear…</button>
+    </div>
+    <ul id="recentList" class="sideList"></ul>
+  </section>
+</main>
+
+<footer id="playerBar">
+  <div class="transport">
+    <button id="prevBtn" class="tBtn">⏮</button>
+    <button id="playBtn" class="tBtn big">▶</button>
+    <button id="nextBtn" class="tBtn">⏭</button>
+    <button id="stopBtn" class="tBtn">⏹</button>
+    <button id="repeatBtn" class="tBtn">🔁</button>
+    <button id="shuffleBtn" class="tBtn">🔀</button>
+  </div>
+  <div class="nowWrap">
+    <div class="progressRow">
+      <span id="posTime">0:00</span>
+      <input id="progress" type="range" min="0" max="1000" value="0">
+      <span id="durTime">-:--</span>
+    </div>
+  </div>
+  <div class="volWrap">
+    <select id="speedSel" title="Speed"></select>
+    <span class="volIcon">🔊</span>
+    <input id="volume" type="range" min="0" max="100" value="80">
+    <span id="volNum">80</span>
+  </div>
+</footer>
+<div id="statusBar">
+  <span id="statusMsg"></span>
+  <span id="ver">omavideo-v3 · v0.3.0</span>
+</div>
+
+<!-- Confirm dialog: preview first, then the user decides. -->
+<div id="modalBack" hidden>
+  <div id="modal">
+    <div id="modalTitle"></div>
+    <div id="modalBody"></div>
+    <div id="modalBtns">
+      <button id="modalCancel">Cancel</button>
+      <button id="modalOk" class="primary">OK</button>
+    </div>
+  </div>
+</div>
+
+<script src="progress.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

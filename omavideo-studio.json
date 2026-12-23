@@ -1,0 +1,51 @@
+{
+  "apps": [
+    {
+      "alarm_seen_version": "",
+      "design": "Video player (PotPlayer-style core only): video plays in mpv's own window, this window is menus (File/Edit/Tools/Help) + toolbar (open files/folder, subtitle, search, resume switch, fullscreen) + left 재생목록 play list + right Now Playing/recent files + bottom transport (prev/play/next/stop/repeat/shuffle, seek bar, speed, volume). App name in title bar only, version omavideo-v3 · v0.3.0 bottom corner, pastel caramel film+play icon (no face-like elements), fast tooltips.",
+      "features": [
+        "Open files (picker, drag & drop, Open-With argv) added to 재생목록 and first plays; open folder recursive scan with progress card, added only (no auto-play), duplicates skipped+counted",
+        "재생목록: double-click play, search filter, remove selected / clear all / clear recent with preview+confirm; files never deleted or overwritten",
+        "mpv IPC socket control: play/pause, seek bar, +-10s/60s, volume, speed 0.5-2x, prev (restart if >5s in)/next, repeat off/all/one, shuffle, fullscreen in mpv window, auto-advance on EOF",
+        "Subtitle file pick (srt/ass/vtt/smi/sub): applied immediately while playing (sub-add select), remembered per video otherwise; video+subtitle dropped together applies; subtitles off",
+        "Recent files 30 + resume positions per file (saved while playing/on stop/on close, finished videos restart, From-beginning button, resume toggle in Tools/toolbar)",
+        "mpv missing -> install guidance banner (apt/pacman) + Help menu, no crash; playback failure shows mpv stderr reason in status card and Now Playing box",
+        "Nothing auto-plays on startup: play list/recent/positions restored only",
+        "10 themes (Black, Dark Green, Navy, Dark Gray, Cafe Caramel, Light Gray, Slate Blue, Beige Pink, Lavender, Clean White), pastel caramel default, English default / Korean saved",
+        "State ~/.local/share/omavideo/state.json, no password/token/network",
+        "Common progress/status card: folder scan + file add show progress then done/failed; failures stay until closed",
+        "build-appimage.sh --install-deps installs mpv/ffmpeg/kdialog with build packages (apt/pacman); install does not change default video app"
+      ],
+      "github": "",
+      "id": "omavideo",
+      "kind": "desktop",
+      "last_run_method": "",
+      "latest": "v3",
+      "links": [],
+      "memo": "OneMoreApp public name OMA-Video. 2순위 PotPlayer 대용 핵심만 (2026-12-23). Xubuntu 24.04 KDE X11 first, Arch KVM next. Video surface is mpv's own window (not embedded) in v1. Core tests 14 (IPC command JSON, mpv args, resume/repeat/shuffle, scan, failure reason) + node JS syntax + bash/json checks done in build environment; Tauri full build and real mpv playback NOT yet confirmed (no mpv/gdk dev libs there) — PC build/run test needed.",
+      "name": "OMA-Video",
+      "site": "",
+      "versions": [
+        {
+          "blocked": false,
+          "date": "2026-12-23",
+          "memo": "",
+          "note": "First version: file/folder open into 재생목록, mpv IPC play/pause/seek/volume/speed/prev-next/repeat/shuffle/fullscreen, subtitle file add (immediate + per-file remembered), recent 30, resume positions with from-beginning, mpv-missing guidance, failure reason display, preview+confirm list removal/clear, 10 themes, EN/KO.",
+          "status": "최신",
+          "version": "v1"
+        },
+        {
+          "version": "v2",
+          "date": "2026-12-24",
+          "note": "Display name unified to OMA-Video (OMA- distribution naming). No functional change."
+        },
+        {
+          "version": "v3",
+          "date": "2026-12-24",
+          "note": "Fix beta build failure E0106/E0107/E0599: core State struct collided with tauri::State import; command params now use tauri::State and State stays the core persisted state. Also build/install scripts now look for OMA-Video_*.AppImage (productName). src-tauri cargo check + core tests (14) pass here; PC beta build not yet confirmed."
+        }
+      ],
+      "zip_prefix": "omavideo"
+    }
+  ]
+}
