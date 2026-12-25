@@ -5,7 +5,7 @@
  "kind": "linux",
  "version": "v3",
  "display_version": "0.3.0",
- "released_at": "2026-12-24",
+ "released_at": "2026-12-25",
  "summary": "Video player (PotPlayer-style core only): video plays in mpv's own window, this window is menus (File/Edit/Tools/Help) + toolbar (open files/folder, subtitle, search, resume switch, fullscreen) + left 재생목록 play list + right Now Playing/recent files + bottom transport (prev/play/next/stop/repeat/shuffle, seek bar, speed, volume). App name in title bar only, version omavideo-v2 · v0.2.0 bottom corner, pastel caramel film+play icon (no face-like elements), fast tooltips.",
  "category": "데스크톱·유틸리티",
  "title_ko": "OMA-Video",
